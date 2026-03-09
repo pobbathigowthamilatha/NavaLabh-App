@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NavaLabh Prototype</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app-container">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <div class="logo-circle">
+                    <i class="fa-solid fa-hands-holding-circle logo-icon"></i>
+                </div>
+                <h1 class="app-title">NavaLabh</h1>
+                <p class="app-subtitle" data-i18n="subtitle">Access Government Schemes in Your Language</p>
+                <button id="btn-enter" class="primary-btn pulse-anim" data-i18n="enterApp">Enter App</button>
+            </div>
+            <div class="decorations">
+                <div class="circle c1"></div>
+                <div class="circle c2"></div>
+            </div>
+        </div>
+
+        <!-- Language Selection Screen -->
+        <div id="language-screen" class="screen">
+            <div class="header">
+                <h2 data-i18n="selectLanguage">Select Language</h2>
+            </div>
+            <div class="language-grid" id="language-grid">
+                <!-- Populated by JS -->
+            </div>
+            <div class="bottom-action">
+                <button id="btn-language-continue" class="primary-btn disabled" data-i18n="continue">Continue</button>
+            </div>
+        </div>
+
+        <!-- Category Selection Screen -->
+        <div id="category-screen" class="screen">
+            <div class="header with-back">
+                <button class="back-btn" onclick="goBack('language-screen')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 data-i18n="selectCategory">Select Category</h2>
+            </div>
+            <div class="category-grid" id="category-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Scheme List Screen -->
+        <div id="scheme-screen" class="screen">
+            <div class="header with-back">
+                <button class="back-btn" onclick="goBack('category-screen')"><i class="fa-solid fa-arrow-left"></i></button>
+                <h2 id="scheme-category-title">Schemes</h2>
+            </div>
+            
+            <div class="search-filter-container">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="scheme-search" placeholder="Search schemes..." data-i18n-attr="placeholder,searchPlaceholder">
+                </div>
+            </div>
+
+            <div class="scheme-list" id="scheme-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Audio Player overlay -->
+    <div id="audio-player" class="audio-player hidden">
+        <div class="audio-content">
+            <div class="audio-wave">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="audio-status" data-i18n="playingAudio">Playing audio...</div>
+            <button id="btn-stop-audio" class="stop-btn">
+                <i class="fa-solid fa-stop"></i> <span data-i18n="stop">Stop</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
